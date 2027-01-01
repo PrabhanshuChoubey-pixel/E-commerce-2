@@ -1,0 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The app lives in the ecommerce/ subdirectory, not the repository root.
+[build]
+  base = "ecommerce"
+  # Install explicitly: some deploys start the build without dependencies in base.
+  # --include=dev because vite is a devDependency.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+# Let React Router handle direct visits to routes such as /cart or /product/1.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
